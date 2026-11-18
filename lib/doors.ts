@@ -3,27 +3,41 @@
 // `description` is a short catalog blurb shown quietly on the door's result page.
 export const doors = [
   {
+    slug: "boo",
+    name: "اتاق بو",
+    isNew: true,
+    description: "سفید با گل‌های صورتی، روی ریل کارخونه‌ی جیغ. پشتش یه بچه خوابیده که از هیچ هیولایی نمی‌ترسه.",
+  },
+  {
+    slug: "manhole",
+    name: "چاه فاضلاب",
+    isNew: true,
+    description: "چدن ناب، وسط خیابون. هر شب ممکنه یکی بلندش کنه ببره، پس قبل از هر قدم یه نگاه بنداز.",
+  },
+  {
+    slug: "toilet",
+    name: "توالت فرنگی",
+    isNew: true,
+    description: "بحث قدیمی هر خونه: درش باید بالا باشه یا پایین؟ هیچ‌وقت به نتیجه نمی‌رسه.",
+  },
+  {
     slug: "cork",
     name: "چوب‌پنبه",
-    isNew: true,
     description: "در بطری، از چوب‌پنبه‌ی طبیعی. با یه «پاق» باز می‌شه و دیگه هیچ‌وقت سر جاش برنمی‌گرده.",
   },
   {
     slug: "monica",
     name: "خونه مونیکا",
-    isNew: true,
     description: "بنفش، با قاب زرد دور چشمی. پشتش همیشه شش نفر نشستن و دارن قهوه می‌خورن.",
   },
   {
     slug: "stable",
     name: "اصطبل",
-    isNew: true,
     description: "پایینش تخته، بالاش میله، و روی ریل کنار می‌ره. اسبش جدا فروخته می‌شه.",
   },
   {
     slug: "water-bottle",
     name: "پیچی",
-    isNew: true,
     description: "درش پیچیه: چند دور می‌چرخونیش تا دربیاد. آخرش هم یه جوری گم می‌شه که هیچ‌کس نمی‌فهمه کجا رفت.",
   },
   {

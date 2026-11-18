@@ -5,6 +5,7 @@ import type { DoorSlug } from "@/lib/doors";
 import { Airplane } from "./airplane";
 import { Barn } from "./barn";
 import { Bookshelf } from "./bookshelf";
+import { Boo } from "./boo";
 import { Boss } from "./boss";
 import { Bus } from "./bus";
 import { Cardboard } from "./cardboard";
@@ -23,6 +24,7 @@ import { Gaming } from "./gaming";
 import { Heaven } from "./heaven";
 import { Hell } from "./hell";
 import { Hobbit } from "./hobbit";
+import { Manhole } from "./manhole";
 import { Monica } from "./monica";
 import { Nested } from "./nested";
 import { OperatingRoom } from "./operating-room";
@@ -42,6 +44,7 @@ import { Shoji } from "./shoji";
 import { Shutter } from "./shutter";
 import { Stable } from "./stable";
 import { Tent } from "./tent";
+import { Toilet } from "./toilet";
 import { Vault } from "./vault";
 import { Walnut } from "./walnut";
 import { WashingMachine } from "./washing-machine";
@@ -49,6 +52,9 @@ import { WaterBottle } from "./water-bottle";
 import { WhitePanel } from "./white-panel";
 
 export const models: Record<DoorSlug, ComponentType> = {
+  boo: Boo,
+  manhole: Manhole,
+  toilet: Toilet,
   cork: Cork,
   monica: Monica,
   stable: Stable,

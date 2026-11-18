@@ -14,5 +14,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "monthly" as const,
       priority: 0.7,
     })),
+    { url: `${config.appHost}/thanks`, changeFrequency: "monthly", priority: 0.3 },
   ];
 }

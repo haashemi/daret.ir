@@ -70,6 +70,13 @@ export function Footer() {
             >
               haashemi.dev
             </a>
+            ، با تشکر از{" "}
+            <Link
+              href="/thanks"
+              className="text-foreground underline decoration-foreground/25 underline-offset-4 transition-[text-decoration-color] hover:decoration-light"
+            >
+              همه‌ی معرفی‌کننده‌ها
+            </Link>
           </p>
         </div>
 

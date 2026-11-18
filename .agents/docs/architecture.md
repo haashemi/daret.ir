@@ -4,10 +4,11 @@ A Persian (RTL, `lang="fa"`, forced dark theme) single-purpose meme site: a luxu
 
 ## Routes
 
-| Route          | File                       | What                                                                                                                |
-| -------------- | -------------------------- | ------------------------------------------------------------------------------------------------------------------- |
-| `/`            | `app/page.tsx`             | `Hero` (`components/hero.tsx`), passed as `children` to `DoorPicker` (grid + door morph).                           |
-| `/door/[slug]` | `app/door/[slug]/page.tsx` | Result page (`components/door-result.tsx`). `generateStaticParams` from `lib/doors.ts`; unknown slugs `notFound()`. |
+| Route          | File                       | What                                                                                                                 |
+| -------------- | -------------------------- | -------------------------------------------------------------------------------------------------------------------- |
+| `/`            | `app/page.tsx`             | `Hero` (`components/hero.tsx`), passed as `children` to `DoorPicker` (grid + door morph).                            |
+| `/door/[slug]` | `app/door/[slug]/page.tsx` | Result page (`components/door-result.tsx`). `generateStaticParams` from `lib/doors.ts`; unknown slugs `notFound()`.  |
+| `/thanks`      | `app/thanks/page.tsx`      | Thanks to the X/Telegram posts that shared the site (`components/thanks-wall.tsx`), posts listed in `lib/thanks.ts`. |
 
 - SEO: `app/robots.ts` and `app/sitemap.ts` (home plus every door from `lib/doors.ts`, `force-static` for the export). The home page renders `WebSite` + `ItemList` JSON-LD and `About` (`components/about.tsx`), a short FAQ under the grid. Door pages render `BreadcrumbList` JSON-LD (`components/json-ld.tsx`) and `RelatedDoors` (`components/related-doors.tsx`): the next four doors in catalog order as `DoorCell`s, so they look and choose like the home grid. Site title/description/alternate names live in `lib/config/index.ts`.
 - PWA: `app/manifest.ts`. Icons are one drawing (`lib/icon.tsx`) served as `app/icon.tsx`, `app/apple-icon.tsx` and the manifest's `/icons/*.png` (`app/icons/[file]/route.tsx`, real `.png` names so static hosts type them; the maskable one shrinks the door into the safe zone). Screenshots are listed in `lib/screenshots.ts` and captured by `node scripts/manifest-screenshots.ts` (with `pnpm dev` running) into `public/screenshots/`. `config.themeColor` is the theme, manifest and icon background.

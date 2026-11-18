@@ -3,6 +3,7 @@
 import type { ReactNode, RefObject } from "react";
 
 import { cn } from "cn";
+import { Shuffle } from "lucide-react";
 import { useInView } from "motion/react";
 import Link from "next/link";
 import { createContext, use, useLayoutEffect, useRef, useState, useSyncExternalStore, ViewTransition } from "react";
@@ -27,17 +28,29 @@ function usePicker() {
 
 const HOVER_OPEN = 0.2;
 
-// A fresh order per page load, new doors first. Only read on the client, so the server and hydration keep the
-// catalog order (which also lists new doors first).
-let shuffled: readonly Door[] | undefined;
-const getShuffled = () =>
-  (shuffled ??= doors
+// A fresh order per page load (and per shuffle), new doors first. Only read on the client, so the server and hydration
+// keep the catalog order (which also lists new doors first).
+const shuffle = () =>
+  doors
     .map((door) => ({ door, key: Math.random() - (isNewDoor(door) ? 1 : 0) }))
     .toSorted((a, b) => a.key - b.key)
-    .map(({ door }) => door));
+    .map(({ door }) => door);
+
+let shuffled: readonly Door[] | undefined;
+const listeners = new Set<() => void>();
+const getShuffled = () => (shuffled ??= shuffle());
 const getCatalog = () => doors;
-// Nothing to subscribe to: the order never changes after the first read.
-const subscribe = () => () => undefined;
+
+const subscribe = (onChange: () => void) => {
+  listeners.add(onChange);
+
+  return () => listeners.delete(onChange);
+};
+
+function reshuffle() {
+  shuffled = shuffle();
+  for (const onChange of listeners) onChange();
+}
 
 // Touch devices have no hover, so their doors open as they cross the middle of the screen instead.
 const NO_HOVER = "(hover: none)";
@@ -72,17 +85,39 @@ export function DoorPicker({ children }: { children: ReactNode }) {
   return <PickerContext value={{ chosen, choose }}>{children}</PickerContext>;
 }
 
-/** The home page's grid: every door, in a fresh order per page load, closed by the suggestion cell. */
+/** The home page's grid under its title row: every door, in a fresh order per page load or shuffle, closed by the suggestion cell. */
 export function DoorGrid() {
   const order = useSyncExternalStore(subscribe, getShuffled, getCatalog);
 
   return (
-    <ul className="grid grid-cols-2 border-s border-t md:grid-cols-3 xl:grid-cols-5">
-      {order.map((door, index) => (
-        <DoorCell key={door.slug} door={door} index={index} />
-      ))}
-      <SuggestCell />
-    </ul>
+    <section aria-labelledby="doors-title" className="mt-10">
+      {/* The grid's head, on the grid's own columns so its line meets theirs: the title over all but the last column, the
+          shuffle filling that last one as one big target. */}
+      <div className="grid grid-cols-2 border-s border-t md:grid-cols-3 xl:grid-cols-5">
+        <div className="flex flex-col justify-center gap-1.5 border-e p-5 md:col-span-2 md:px-8 md:py-7 xl:col-span-4">
+          <h2 id="doors-title" className="text-2xl font-black md:text-3xl">
+            درهای موجود
+          </h2>
+          <p className="text-[13px] text-muted-foreground">
+            {doors.length.toLocaleString("fa-IR")} درِ دست‌ساز، آماده‌ی گذاشتن
+          </p>
+        </div>
+        <button
+          type="button"
+          onClick={reshuffle}
+          className="group flex items-center justify-center gap-3 border-e text-sm font-medium text-muted-foreground -outline-offset-2 outline-light transition-colors duration-200 select-none hover:bg-light/8 hover:text-foreground focus-visible:outline-2 active:bg-light/12 md:text-base"
+        >
+          <Shuffle aria-hidden className="size-5 transition-colors duration-200 group-hover:text-light" />
+          بُر بزن
+        </button>
+      </div>
+      <ul className="grid grid-cols-2 border-s border-t md:grid-cols-3 xl:grid-cols-5">
+        {order.map((door, index) => (
+          <DoorCell key={door.slug} door={door} index={index} />
+        ))}
+        <SuggestCell />
+      </ul>
+    </section>
   );
 }
 

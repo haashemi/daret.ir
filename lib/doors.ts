@@ -3,21 +3,24 @@
 // `description` is a short catalog blurb shown quietly on the door's result page.
 export const doors = [
   {
+    slug: "downing",
+    name: "خونه نخست‌وزیر",
+    isNew: true,
+    description: "مشکی براق، پلاک ۱۰، با کوبه‌ی کله‌شیری. درش همیشه همونه، ولی مستأجرش هر چند وقت یه بار عوض می‌شه.",
+  },
+  {
     slug: "boo",
     name: "اتاق بو",
-    isNew: true,
     description: "سفید با گل‌های صورتی، روی ریل کارخونه‌ی جیغ. پشتش یه بچه خوابیده که از هیچ هیولایی نمی‌ترسه.",
   },
   {
     slug: "manhole",
     name: "چاه فاضلاب",
-    isNew: true,
     description: "چدن ناب، وسط خیابون. هر شب ممکنه یکی بلندش کنه ببره، پس قبل از هر قدم یه نگاه بنداز.",
   },
   {
     slug: "toilet",
     name: "توالت فرنگی",
-    isNew: true,
     description: "بحث قدیمی هر خونه: درش باید بالا باشه یا پایین؟ هیچ‌وقت به نتیجه نمی‌رسه.",
   },
   {

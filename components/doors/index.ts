@@ -16,6 +16,7 @@ import { Closet } from "./closet";
 import { Container } from "./container";
 import { Cork } from "./cork";
 import { Cuckoo } from "./cuckoo";
+import { Downing } from "./downing";
 import { Dutch } from "./dutch";
 import { Elevator } from "./elevator";
 import { Fridge } from "./fridge";
@@ -52,6 +53,7 @@ import { WaterBottle } from "./water-bottle";
 import { WhitePanel } from "./white-panel";
 
 export const models: Record<DoorSlug, ComponentType> = {
+  downing: Downing,
   boo: Boo,
   manhole: Manhole,
   toilet: Toilet,

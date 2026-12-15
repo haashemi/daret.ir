@@ -11,6 +11,7 @@ import { Bus } from "./bus";
 import { Cardboard } from "./cardboard";
 import { Castle } from "./castle";
 import { CatFlap } from "./cat-flap";
+import { Chandler } from "./chandler";
 import { Chocolate } from "./chocolate";
 import { Closet } from "./closet";
 import { Container } from "./container";
@@ -53,6 +54,7 @@ import { WaterBottle } from "./water-bottle";
 import { WhitePanel } from "./white-panel";
 
 export const models: Record<DoorSlug, ComponentType> = {
+  chandler: Chandler,
   downing: Downing,
   boo: Boo,
   manhole: Manhole,

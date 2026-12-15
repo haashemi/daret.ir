@@ -3,6 +3,12 @@
 // `description` is a short catalog blurb shown quietly on the door's result page.
 export const doors = [
   {
+    slug: "chandler",
+    name: "چندلر",
+    isNew: true,
+    description: "جویی داشت کمد تلویزیون می‌ساخت، اره یه‌کم منحرف شد. حالا بالاش باز می‌شه و پایینش نه.",
+  },
+  {
     slug: "downing",
     name: "خونه نخست‌وزیر",
     isNew: true,

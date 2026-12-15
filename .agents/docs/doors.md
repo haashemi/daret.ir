@@ -33,6 +33,7 @@ Conventions:
 
 - Materials are module-level `new MeshStandardMaterial(...)` constants, shared across every view of that door.
 - Leaves swing outward so they never pass through the `Backlight` right behind the opening. Every door needs a `Backlight` sized to its opening, or the light shows around the frame.
+- A leaf that opens into the room instead (`chandler.tsx`: negative `Hinge` angle) swings through where the light sits, so it draws its own light first (`renderOrder={-1}`) and without depth (`depthWrite: false`). Keep the angle under 90° or the leaf shows past the frame.
 - Typical leaf: `<Hinge at={[-W / 2, 0, 0.03]}>` with the leaf box at `[W / 2, 0, -0.025]`, sized `[W - 0.01, H - 0.01, 0.045]`. Details sit on the front face at `z ≈ 0..0.05`.
 - Double doors use two `Hinge`s and a local `Leaf({ dir })` (`barn.tsx`, `persian.tsx`, `container.tsx`).
 - `Hinge`s nest: a bi-fold is a `Hinge` holding a panel and a second `Hinge` at twice the angle on the other side (`bus.tsx`); `nested.tsx` puts doors in doors.

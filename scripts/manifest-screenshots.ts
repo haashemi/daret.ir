@@ -19,10 +19,8 @@ async function capture(page: Page, shot: (typeof screenshots)[number], out: stri
   await page.evaluate(async () => document.fonts.ready);
   // `next dev`'s indicator and the scrollbar aren't part of the app.
   await page.addStyleTag({ content: "nextjs-portal { display: none } html { scrollbar-width: none }" });
-  // The home page's splash lifts once its scene has drawn.
-  await page.waitForSelector("[data-splash]", { state: "detached", timeout: 60_000 });
   if ("scrollTo" in shot) await page.locator(shot.scrollTo).evaluate((el) => el.scrollIntoView({ block: "start" }));
-  // Let the doors' views draw and their stills fade out.
+  // Let the hero's messages land, the doors' views draw and their stills fade out.
   await page.waitForTimeout(2500);
   await page.screenshot({ path: out, type: "jpeg", quality: 85 });
   console.log(out);

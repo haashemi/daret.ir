@@ -85,31 +85,44 @@ export function DoorPicker({ children }: { children: ReactNode }) {
   return <PickerContext value={{ chosen, choose }}>{children}</PickerContext>;
 }
 
-/** The home page's grid under its title row: every door, in a fresh order per page load or shuffle, closed by the suggestion cell. */
+/** Deals the grid's doors in a new order. Size and borders come from `className`. */
+export function ShuffleButton({ className }: { className: string }) {
+  return (
+    <button
+      type="button"
+      onClick={reshuffle}
+      className={cn(
+        "group flex items-center justify-center gap-3 text-sm font-medium text-muted-foreground -outline-offset-2 outline-light transition-colors duration-200 select-none hover:bg-light/8 hover:text-foreground focus-visible:outline-2 active:bg-light/12 md:text-base",
+        className,
+      )}
+    >
+      <Shuffle aria-hidden className="size-5 transition-colors duration-200 group-hover:text-light" />
+      بُر بزن
+    </button>
+  );
+}
+
+/**
+ * The home page's grid under its title row: every door, in a fresh order per page load or shuffle, closed by the
+ * suggestion cell. On phones the hero is the title row (`Hero`), so the grid drops its own and closes the gap to it.
+ */
 export function DoorGrid() {
   const order = useSyncExternalStore(subscribe, getShuffled, getCatalog);
 
   return (
-    <section aria-labelledby="doors-title" className="mt-10">
+    <section aria-labelledby="doors-title" className="-mt-6 md:mt-10">
       {/* The grid's head, on the grid's own columns so its line meets theirs: the title over all but the last column, the
           shuffle filling that last one as one big target. */}
-      <div className="grid grid-cols-2 border-s border-t md:grid-cols-3 xl:grid-cols-5">
-        <div className="flex flex-col justify-center gap-1.5 border-e p-5 md:col-span-2 md:px-8 md:py-7 xl:col-span-4">
-          <h2 id="doors-title" className="text-2xl font-black md:text-3xl">
+      <div className="hidden border-s border-t md:grid md:grid-cols-3 xl:grid-cols-5">
+        <div className="col-span-2 flex flex-col justify-center gap-1.5 border-e px-8 py-7 xl:col-span-4">
+          <h2 id="doors-title" className="text-3xl font-black">
             درهای موجود
           </h2>
           <p className="text-[13px] text-muted-foreground">
             {doors.length.toLocaleString("fa-IR")} درِ دست‌ساز، آماده‌ی گذاشتن
           </p>
         </div>
-        <button
-          type="button"
-          onClick={reshuffle}
-          className="group flex items-center justify-center gap-3 border-e text-sm font-medium text-muted-foreground -outline-offset-2 outline-light transition-colors duration-200 select-none hover:bg-light/8 hover:text-foreground focus-visible:outline-2 active:bg-light/12 md:text-base"
-        >
-          <Shuffle aria-hidden className="size-5 transition-colors duration-200 group-hover:text-light" />
-          بُر بزن
-        </button>
+        <ShuffleButton className="border-e" />
       </div>
       <ul className="grid grid-cols-2 border-s border-t md:grid-cols-3 xl:grid-cols-5">
         {order.map((door, index) => (

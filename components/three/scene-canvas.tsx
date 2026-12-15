@@ -74,7 +74,7 @@ class SceneBoundary extends Component<{ children: ReactNode }, { failed: boolean
  */
 export function SceneCanvas() {
   // Always the device's own resolution, capped at 2x. Dropping to 1x when frames fall behind left every door blurry
-  // for the rest of the visit, since the hero's fullscreen shaders tripped it on most machines.
+  // for the rest of the visit.
   return (
     <SceneBoundary>
       <Canvas style={{ position: "fixed", inset: 0, zIndex: -1, pointerEvents: "none" }} dpr={[1, 2]} aria-hidden>

@@ -22,19 +22,16 @@ A Persian (RTL, `lang="fa"`, forced dark theme) single-purpose meme site: a luxu
 - **The canvas is under the DOM.** Any element with a background above a door hides it. That's how the grid's reveal/dismiss "covers" work (each cover also holds the door's still, `public/doors/<slug>.jpg`, over a shimmer until `DoorScene` calls `onReady` on its first frame), and why page containers must stay transparent.
 - `SceneAssetsContext` (environment map + halo texture) is built once per renderer in the canvas and reaches every view because views render through `View.Port`.
 - Views with a higher `index` draw later (the flying door uses `index={2}`).
-- The home hero is one full-screen view, `components/three/scenery.tsx`: a fullscreen shader quad (sky, clouds, hills, rippling water reflecting them), the white door standing in the water, and its mirror image under a water "veil" of the same shader. Its DOM title must read as _behind_ the door, so the scene projects the door's outline each frame and writes it as a `clip-path` hole on the text layer, and moves that layer as if it stood 4m behind the door (parallax). Behind the door, a portal plane over the opening (and its mirrored copy) draws hell and a 👍 (a canvas-texture emoji) with the same ray approach. The hero is a sticky `h-svh` view inside a `300svh` track: the scene reads the track's scroll progress every frame, walks the camera up to the door while it opens, and writes `--hero-progress` for the DOM to fade the text.
 - If the canvas can't start (no WebGL), `SceneBoundary` in `scene-canvas.tsx` drops it and sets the flag read by `useSceneFailed()` (`components/three/scene-status.ts`). Cells then keep their stills, which still morph into the door page.
 
-### Home splash (`components/splash.tsx`)
-
-On a direct visit to `/`, `Hero` renders `Splash`: a fixed `bg-background` overlay where a line-drawn door swings open and «دَرِت» slides out of its edge, the pair settling at the center (`splash-*` in `styles/animations.css`).
-
-- The intro is pure CSS in the server HTML, so it plays before the JS arrives. «در حال بارگیری» (shimmer) fades in on its own 1.2s after the intro ends, so it still shows when the JS itself is what's slow.
-- It lifts (500ms fade) once the intro has finished (`getAnimations().finished`) **and** the scene is ready (`Scenery`'s `onReady`, or `useSceneFailed()`), or after `GIVE_UP_AFTER` so a scene that never reports can't trap the page. `<noscript>` hides it.
-- Client-side navigations to `/` render nothing: `useSyncExternalStore`'s server snapshot is only seen by the hydrating render.
-- While it's up, `html:has([data-splash]:not([data-exiting]))` stops the page scrolling (`styles/globals.css`).
-
 `components/three/door-scene.tsx` wraps each door: camera (fov 25, slightly off to the right so outward-swinging doors reveal the light), lights, the halo, and `OpenContext`, a damped `{ current: 0..1 }` the door parts read in `useFrame`. Props: `open` (target), `from` (initial), `distance`, `halo`.
+
+## Home hero (`components/hero.tsx`)
+
+No 3D: plain DOM and the doors' stills. Two heroes sit in the HTML and CSS shows one:
+
+- Below `md`, `HeroTitleRow`: one line, one sentence and the shuffle. It doubles as the grid's head, so `DoorGrid` hides its own there and pulls itself up against it (`-mt-6` undoes the page's `gap-6`).
+- From `md`, `HeroChat` (`components/hero-chat.tsx`): «یه یاروی پرحرف» won't stop talking, and the door picked from five is the reply. `CHATS` holds his rants, one drawn at random per page load (`useSyncExternalStore`, like the grid's shuffle). Keep each at three messages that fit one line at `md`, or the hero's height changes with the draw. The chosen reply's still morphs into the door page like a grid cell's.
 
 ## Result page (`components/door-result.tsx`)
 
@@ -55,7 +52,7 @@ Modified clicks (new tab etc.) don't mark a door. `prefers-reduced-motion` drops
 
 - Tailwind v4 + shadcn (`base-nova`, Base UI). Tokens in `styles/theme.css`; `--radius: 0` (sharp, border-line design).
 - `--light` / `bg-light` is the color behind every door. Keep it in sync with `LIGHT_COLOR` in `components/three/parts.tsx`.
-- Animations (`scroll-cue`, `rise`, `stamp`, `shimmer`) live in `styles/animations.css`, view transitions in `styles/view-transitions.css`. Motion is kept to the hero, the door morph and the result page's seal (`stamp`); grid cells and result-page text don't animate in. `text-glow` (in `styles/globals.css`) is the light glowing off a line of text.
+- Animations (`stamp`, `shimmer`) live in `styles/animations.css`, view transitions in `styles/view-transitions.css`. Motion is kept to the hero's chat messages, the door morph and the result page's seal (`stamp`); grid cells and result-page text don't animate in. `text-glow` (in `styles/globals.css`) is the light glowing off a line of text.
 - Font: Vazirmatn (`app/layout.tsx`). Persian digits via `toLocaleString("fa-IR")`.
 
 ## Social images and door stills

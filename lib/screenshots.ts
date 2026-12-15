@@ -8,7 +8,7 @@ export const screenshotFormFactors = {
 } as const;
 
 export const screenshots = [
-  { name: "home", path: "/", label: "درِ سفید وسط آب" },
+  { name: "home", path: "/", label: "درت رو انتخاب کن" },
   { name: "grid", path: "/", scrollTo: "ul.grid", label: "کلکسیون درها" },
   { name: "door", path: "/door/walnut", label: "درِ کلاسیک گردویی، انتخاب‌شده" },
 ] as const;

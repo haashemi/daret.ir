@@ -39,7 +39,7 @@ export function ShareButton({ name, className, variant = "outline" }: ShareButto
 
     if (navigator.share) {
       try {
-        await navigator.share({ title: `در ${name}`, text: `اینم از در جدید من: در ${name}`, url });
+        await navigator.share({ title: `در ${name}`, text: `اینم درِ تو: در ${name}. حالا برو درتو بذار!`, url });
 
         return;
       } catch (error) {
